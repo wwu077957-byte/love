@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汪芯怡 ❤️ 吴韩 - 永远在一起</title>
+    <style>
+        :root {
+            --pink-light: #ffe0ec;
+            --pink: #ffb6c1;
+            --pink-deep: #ff69b4;
+            --rose: #e91e63;
+            --gold: #ffd700;
+            --white: #fff;
+            --dark: #2d1b2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0a1a 0%, #2d1b2e 25%, #1a0a2a 50%, #2a1528 75%, #1a0a1a 100%);
+            background-size: 400% 400%;
+            animation: bgShift 20s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'STKaiti', 'KaiTi', '楷体', 'Noto Serif SC', 'Songti SC', '宋体', serif;
+            overflow-x: hidden;
+            cursor: default;
+            position: relative;
+        }
+
+        @keyframes bgShift {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 100% 0%;
+            }
+            50% {
+                background-position: 100% 100%;
+            }
+            75% {
+                background-position: 0% 100%;
+            }
+        }
+
+        /* ============ 星星背景 ============ */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--dur) ease-in-out infinite;
+            animation-delay: var(--delay);
+            opacity: 0;
+        }
+        @keyframes twinkle {
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(2);
+            }
+        }
+
+        /* ============ 飘落爱心 ============ */
+        .hearts-falling {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .falling-heart {
+            position: absolute;
+            top: -60px;
+            animation: fallDown var(--fall-dur) linear infinite;
+            animation-delay: var(--fall-delay);
+            opacity: 0.7;
+            font-size: var(--size);
+            filter: blur(0.5px);
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.6);
+        }
+        @keyframes fallDown {
+            0% {
+                transform: translateY(-60px) rotate(0deg) scale(1);
+                opacity: 0.9;
+            }
+            20% {
+                opacity: 0.7;
+            }
+            80% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(105vh) rotate(var(--spin)) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        /* ============ 主卡片 ============ */
+        .main-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 2px solid rgba(255, 182, 193, 0.35);
+            border-radius: 30px;
+            padding: 50px 40px 45px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 80px rgba(255, 105, 180, 0.25),
+                inset 0 0 30px rgba(255, 182, 193, 0.05);
+            animation: cardFloat 6s ease-in-out infinite;
+            transition: all 0.5s ease;
+        }
+        .main-card:hover {
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.55),
+                0 0 120px rgba(255, 105, 180, 0.4),
+                inset 0 0 40px rgba(255, 182, 193, 0.1);
+            transform: translateY(-5px);
+        }
+        @keyframes cardFloat {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            25% {
+                transform: translateY(-12px);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+            75% {
+                transform: translateY(-16px);
+            }
+        }
+
+        /* ============ 顶部发光心形 ============ */
+        .heart-glow {
+            font-size: 70px;
+            animation: heartBeat 1.2s ease-in-out infinite;
+            display: inline-block;
+            filter: drop-shadow(0 0 30px rgba(255, 105, 180, 0.8));
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            user-select: none;
+        }
+        .heart-glow:active {
+            transform: scale(1.3);
+            filter: drop-shadow(0 0 50px rgba(255, 20, 147, 1));
+        }
+        @keyframes heartBeat {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            15% {
+                transform: scale(1.25);
+            }
+            30% {
+                transform: scale(1);
+            }
+            45% {
+                transform: scale(1.2);
+            }
+            60% {
+                transform: scale(1);
+            }
+        }
+
+        /* ============ 名字 ============ */
+        .names-container {
+            margin: 10px 0 15px;
+        }
+        .name-him,
+        .name-her {
+            display: inline-block;
+            font-size: 2.8rem;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px rgba(255, 182, 193, 0.8), 0 0 60px rgba(255, 105, 180, 0.5);
+            animation: nameGlow 3s ease-in-out infinite;
+            padding: 0 8px;
+        }
+        .name-her {
+            color: #ffb6c1;
+            animation-delay: 0s;
+        }
+        .name-him {
+            color: #ffd1dc;
+            animation-delay: 1.5s;
+        }
+        .and-symbol {
+            display: inline-block;
+            font-size: 3rem;
+            color: #ff69b4;
+            margin: 0 10px;
+            animation: heartBeat 1.2s ease-in-out infinite;
+            text-shadow: 0 0 25px rgba(255, 105, 180, 0.9);
+        }
+        @keyframes nameGlow {
+            0%,
+            100% {
+                text-shadow: 0 0 20px rgba(255, 182, 193, 0.7), 0 0 50px rgba(255, 105, 180, 0.4);
+            }
+            50% {
+                text-shadow: 0 0 35px rgba(255, 182, 193, 1), 0 0 80px rgba(255, 105, 180, 0.8), 0 0 120px rgba(255, 20, 147, 0.5);
+            }
+        }
+
+        /* ============ 分隔线 ============ */
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff69b4, #ffb6c1, #ff69b4, transparent);
+            margin: 20px auto;
+            border-radius: 50%;
+            animation: dividerPulse 2s ease-in-out infinite;
+        }
+        @keyframes dividerPulse {
+            0%,
+            100% {
+                width: 80px;
+                opacity: 0.6;
+            }
+            50% {
+                width: 180px;
+                opacity: 1;
+            }
+        }
+
+        /* ============ 甜蜜文字 ============ */
+        .love-message {
+            color: #f8d5e0;
+            font-size: 1.25rem;
+            line-height: 2;
+            letter-spacing: 2px;
+            margin: 15px 0 5px;
+            text-shadow: 0 0 8px rgba(255, 182, 193, 0.4);
+        }
+        .love-message .highlight {
+            color: #ffb6c1;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.7);
+            animation: nameGlow 3s ease-in-out infinite;
+        }
+
+        /* ============ 日期 ============ */
+        .date-display {
+            color: #e8c5d0;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            margin-top: 15px;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        /* ============ 音乐按钮 ============ */
+        .music-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 182, 193, 0.5);
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 105, 180, 0.2);
+            color: #ffb6c1;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .music-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 105, 180, 0.8);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 50px rgba(255, 105, 180, 0.5);
+            transform: scale(1.1);
+        }
+        .music-btn.playing {
+            animation: musicPulse 1.5s ease-in-out infinite;
+            border-color: rgba(255, 105, 180, 0.9);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 45px rgba(255, 105, 180, 0.6);
+        }
+        @keyframes musicPulse {
+            0%,
+            100% {
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 105, 180, 0.4);
+            }
+            50% {
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 70px rgba(255, 105, 180, 0.8);
+            }
+        }
+        .music-btn .note-icon {
+            transition: transform 0.3s;
+        }
+        .music-btn.playing .note-icon {
+            animation: noteBounce 0.6s ease-in-out infinite;
+        }
+        @keyframes noteBounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        /* ============ 点击爱心特效 ============ */
+        .click-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 200;
+            font-size: 28px;
+            animation: popHeart 1.2s ease-out forwards;
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.8);
+        }
+        @keyframes popHeart {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.8) rotate(20deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: scale(0.2) rotate(-30deg) translateY(-120px);
+                opacity: 0;
+            }
+        }
+
+        /* ============ 响应式 ============ */
+        @media (max-width: 480px) {
+            .main-card {
+                padding: 35px 20px 30px;
+                border-radius: 22px;
+            }
+            .heart-glow {
+                font-size: 50px;
+            }
+            .name-him,
+            .name-her {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+            .and-symbol {
+                font-size: 2.2rem;
+                margin: 0 5px;
+            }
+            .love-message {
+                font-size: 1rem;
+                letter-spacing: 1px;
+            }
+            .music-btn {
+                bottom: 20px;
+                right: 16px;
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+            .falling-heart {
+                font-size: calc(var(--size) * 0.7) !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 星星背景 -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- 飘落爱心 -->
+    <div class="hearts-falling" id="heartsFalling"></div>
+
+    <!-- 主卡片 -->
+    <div class="main-card" id="mainCard">
+        <div class="heart-glow" id="centerHeart" title="点我~">💖</div>
+        <div class="names-container">
+            <span class="name-her">汪芯怡</span>
+            <span class="and-symbol">💕</span>
+            <span class="name-him">吴韩</span>
+        </div>
+        <div class="divider"></div>
+        <div class="love-message">
+            遇见你，是我这辈子<span class="highlight">最美丽的意外</span>✨<br>
+            愿时光温柔，我们<span class="highlight">永远在一起</span>💝<br>
+            你是我心中<span class="highlight">最亮的星</span>🌟
+        </div>
+        <div class="date-display">💌 专属定制 · 永恒之约 💌</div>
+    </div>
+
+    <!-- 音乐按钮 -->
+    <button class="music-btn" id="musicBtn" title="播放/暂停音乐">
+        <span class="note-icon">🎵</span>
+    </button>
+
+    <!-- 隐藏的音频元素 -->
+    <audio id="bgMusic" loop preload="auto">
+        <!--
+            音乐来源：使用Web Audio API生成轻柔的八音盒旋律
+            如果您想替换为自己的音乐，请修改下方或替换整个audio标签
+            推荐使用轻柔的钢琴曲或浪漫的轻音乐
+        -->
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACAf39/f4B/f3+AgH9/f3+Af39/gIB/f39/gH9/f4CAf39/f4B/f3+AgH9/f3+Af39/gIB/f39/gH9/f4CAf39/f4B/f3+AgH9/f3+Af39/gIB/f39/gH9/f4B/f3+AgH9/f3+Af39/gIB/f39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/gH9/f4B/f3+AgH9/f3+Af39/g
